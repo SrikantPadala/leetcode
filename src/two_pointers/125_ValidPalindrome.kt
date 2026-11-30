@@ -8,11 +8,12 @@ package two_pointers
  * Given a string s, return true if it is a palindrome, or false otherwise.
  *
  * Example:
+ *
  * Input: s = "A man, a plan, a canal: Panama"
  * Output: true
  */
 fun main() {
-    println(isPalindrome("A man, a plan, a canal: Panama"))
+    println(isPalindromeOptimal("A man, a plan, a canal: Panama"))
 }
 
 /**
@@ -32,6 +33,23 @@ fun isPalindrome(s: String): Boolean {
                 j--
             }
         }
+    }
+    return true
+}
+
+fun isPalindromeOptimal(s: String): Boolean {
+    var left = 0
+    var right = s.length - 1
+    while (left < right) {
+        while (left < right && !s[left].isLetterOrDigit()) {
+            left++
+        }
+        while (left < right && !s[right].isLetterOrDigit()) {
+            right--
+        }
+        if (!s[left].equals(s[right], true)) return false
+        left++
+        right--
     }
     return true
 }
